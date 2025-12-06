@@ -1,0 +1,102 @@
+﻿{
+  "$schema": "https://json.schemastore.org/launchsettings.json",
+  "profiles": {
+    "http": {
+      "commandName": "Project",
+      "dotnetRunMessages": true,
+      "launchBrowser": false,
+      "applicationUrl": "http://localhost:7001",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "DB_HOST": "localhost",
+        "DB_PORT": "5432",
+        "DB_NAME": "tadaol_db",
+        "DB_USER": "postgres",
+        "DB_PASSWORD": "12345",
+        "REDIS_URL": "redis://localhost:6379",
+        "JWT_SECRET": "ae0942c9347968127dc4a262069ee8f07286ca65044dc3e1c2645b376fff5e92",
+        "BINANCE_API_KEY": "94xANzzkKv1p1mqeMpnlUvw6pSr53e8fG1114lQ8KXGKrUbBtRj44ysypzxx6e2Z",
+        "BINANCE_API_SECRET": "TsHsy3tgt3KWSKVqQ8ufV064lpplFWYHR79Zja79mzCShZgYQIAXtEnWYyo0GPhh",
+        "TELEGRAM_BOT_TOKEN": "7945948802:AAFTPC2BQrgOTlxs8skuxf7VoIxn83PRew4",
+        "LOG_LEVEL": "Debug",
+        "DEBUG_MODE": "true"
+      }
+    },
+    "https": {
+      "commandName": "Project",
+      "dotnetRunMessages": true,
+      "launchBrowser": false,
+      "applicationUrl": "https://localhost:7003;http://localhost:7001",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "DB_HOST": "localhost",
+        "DB_PORT": "5432",
+        "DB_NAME": "tadaol_db",
+        "DB_USER": "postgres",
+        "DB_PASSWORD": "12345",
+        "REDIS_URL": "redis://localhost:6379",
+        "JWT_SECRET": "ae0942c9347968127dc4a262069ee8f07286ca65044dc3e1c2645b376fff5e92",
+        "BINANCE_API_KEY": "94xANzzkKv1p1mqeMpnlUvw6pSr53e8fG1114lQ8KXGKrUbBtRj44ysypzxx6e2Z",
+        "BINANCE_API_SECRET": "TsHsy3tgt3KWSKVqQ8ufV064lpplFWYHR79Zja79mzCShZgYQIAXtEnWYyo0GPhh",
+        "TELEGRAM_BOT_TOKEN": "7945948802:AAFTPC2BQrgOTlxs8skuxf7VoIxn83PRew4",
+        "LOG_LEVEL": "Debug",
+        "DEBUG_MODE": "true"
+      }
+    },
+    "Docker Compose Debug": {
+      "commandName": "DockerCompose",
+      "launchBrowser": false,
+      "launchUrl": "{Scheme}://localhost:{ServicePort}/health",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "LOG_LEVEL": "Debug",
+        "DEBUG_MODE": "true"
+      },
+      "publishAllPorts": true,
+      "useSSL": false,
+      "httpPort": 7002,
+      "sslPort": 7003,
+      "DockerfileRunArguments": "--network tadaol-network"
+    },
+    "Full Stack Debug": {
+      "commandName": "Project",
+      "dotnetRunMessages": true,
+      "launchBrowser": true,
+      "launchUrl": "http://localhost:3000",
+      "applicationUrl": "http://localhost:7001",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "DB_HOST": "localhost",
+        "DB_PORT": "5432",
+        "DB_NAME": "tadaol_db",
+        "DB_USER": "postgres",
+        "DB_PASSWORD": "12345",
+        "REDIS_URL": "redis://localhost:6379",
+        "JWT_SECRET": "ae0942c9347968127dc4a262069ee8f07286ca65044dc3e1c2645b376fff5e92",
+        "BINANCE_API_KEY": "94xANzzkKv1p1mqeMpnlUvw6pSr53e8fG1114lQ8KXGKrUbBtRj44ysypzxx6e2Z",
+        "BINANCE_API_SECRET": "TsHsy3tgt3KWSKVqQ8ufV064lpplFWYHR79Zja79mzCShZgYQIAXtEnWYyo0GPhh",
+        "TELEGRAM_BOT_TOKEN": "7945948802:AAFTPC2BQrgOTlxs8skuxf7VoIxn83PRew4",
+        "LOG_LEVEL": "Debug",
+        "DEBUG_MODE": "true"
+      }
+    },
+    "Unit Tests Debug": {
+      "commandName": "Project",
+      "dotnetRunMessages": true,
+      "launchBrowser": false,
+      "applicationUrl": "http://localhost:7001",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "DB_HOST": "localhost",
+        "DB_PORT": "5432",
+        "DB_NAME": "tadaol_test_db",
+        "DB_USER": "postgres",
+        "DB_PASSWORD": "12345",
+        "REDIS_URL": "redis://localhost:6379",
+        "LOG_LEVEL": "Debug",
+        "DEBUG_MODE": "true",
+        "TEST_MODE": "true"
+      }
+    }
+  }
+}

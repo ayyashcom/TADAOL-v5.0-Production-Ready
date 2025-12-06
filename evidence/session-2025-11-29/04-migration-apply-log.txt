@@ -1,5 +1,0 @@
-2025-11-29 05:27:29 UTC - Migration Apply Log
-Migration: 20251129021750_InitialCreate
-Command: dotnet ef database update
-Status: SUCCESS
-Result: All tables created

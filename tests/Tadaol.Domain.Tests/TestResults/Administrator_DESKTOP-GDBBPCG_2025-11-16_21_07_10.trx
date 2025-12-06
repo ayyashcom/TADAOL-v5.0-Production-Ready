@@ -1,0 +1,112 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="3f2e77a6-a800-411e-b066-5498b193a897" name="Administrator@DESKTOP-GDBBPCG 2025-11-16 21:07:10" runUser="DESKTOP-GDBBPCG\Administrator" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2025-11-16T21:07:10.0975643+03:00" queuing="2025-11-16T21:07:10.0975646+03:00" start="2025-11-16T21:07:08.2802008+03:00" finish="2025-11-16T21:07:10.2004143+03:00" />
+  <TestSettings name="default" id="6e2f2d0b-4788-46a6-975a-2499cdd953d2">
+    <Deployment runDeploymentRoot="Administrator_DESKTOP-GDBBPCG_2025-11-16_21_07_10" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="63ebefb8-fd78-45ed-bcff-e0ea5544d12b" testId="03e0e9fd-ffed-2c8c-b7ac-564ea8e1ab7c" testName="Tadaol.Domain.Tests.Entities.UserAccountAiTests.IsValidPasswordResetToken_WithValidToken_ConsumesToken" computerName="DESKTOP-GDBBPCG" duration="00:00:00.0002704" startTime="2025-11-16T21:07:10.0169366+03:00" endTime="2025-11-16T21:07:10.0169367+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="63ebefb8-fd78-45ed-bcff-e0ea5544d12b" />
+    <UnitTestResult executionId="5ab9b54c-9390-4f0a-adef-09932c9840bb" testId="c9d37f63-c281-3a47-1709-f437c20426e7" testName="Tadaol.Domain.Tests.UnitTest1.Test1" computerName="DESKTOP-GDBBPCG" duration="00:00:00.0077015" startTime="2025-11-16T21:07:10.0184425+03:00" endTime="2025-11-16T21:07:10.0184428+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5ab9b54c-9390-4f0a-adef-09932c9840bb" />
+    <UnitTestResult executionId="a318236e-e518-4d71-abac-2fdb3833a0db" testId="a77ada25-5f27-b955-5708-9acdb7ea5198" testName="Tadaol.Domain.Tests.Entities.UserAccountAiTests.VerifyEmail_WithCorrectToken_MarksEmailVerified" computerName="DESKTOP-GDBBPCG" duration="00:00:00.0002127" startTime="2025-11-16T21:07:10.0168920+03:00" endTime="2025-11-16T21:07:10.0168920+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a318236e-e518-4d71-abac-2fdb3833a0db" />
+    <UnitTestResult executionId="c5bbfa83-fb1b-4506-ad6e-d84eef46e17a" testId="8fb1596a-c1fd-3a5b-f989-29cb0e73a671" testName="Tadaol.Domain.Tests.Entities.UserAccountAiTests.AiAction_Execute_SetsExecutedAndPreventsDoubleExecute" computerName="DESKTOP-GDBBPCG" duration="00:00:00.0018943" startTime="2025-11-16T21:07:10.0168463+03:00" endTime="2025-11-16T21:07:10.0168463+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c5bbfa83-fb1b-4506-ad6e-d84eef46e17a" />
+    <UnitTestResult executionId="b0a9aaae-ec07-4c72-a646-860662c54dae" testId="0bac7053-43ae-5aaa-cfe9-3a67dde768f5" testName="Tadaol.Domain.Tests.Entities.OrderTests.Order_Fill_ShouldSetStatusToFilled" computerName="DESKTOP-GDBBPCG" duration="00:00:00.0003881" startTime="2025-11-16T21:07:10.0642931+03:00" endTime="2025-11-16T21:07:10.0642931+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b0a9aaae-ec07-4c72-a646-860662c54dae" />
+    <UnitTestResult executionId="377cc194-391b-46d9-bd9f-59be1ce16522" testId="8a0f752a-2204-f776-e010-db43f9c1b5a8" testName="Tadaol.Domain.Tests.Entities.OrderTests.Order_Cancel_ShouldSetStatusToCancelled" computerName="DESKTOP-GDBBPCG" duration="00:00:00.0042046" startTime="2025-11-16T21:07:10.0640086+03:00" endTime="2025-11-16T21:07:10.0640086+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="377cc194-391b-46d9-bd9f-59be1ce16522" />
+    <UnitTestResult executionId="8fd69a5e-b09f-4b17-bd4f-b6cd186ca365" testId="d7bcf065-6235-1720-b184-b7d873436154" testName="Tadaol.Domain.Tests.Entities.UserAccountAiTests.IsValidPasswordResetToken_WithExpiredToken_ReturnsFalse" computerName="DESKTOP-GDBBPCG" duration="00:00:00.0043917" startTime="2025-11-16T21:07:10.0134212+03:00" endTime="2025-11-16T21:07:10.0134439+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8fd69a5e-b09f-4b17-bd4f-b6cd186ca365" />
+    <UnitTestResult executionId="52b1893a-d122-4881-a3ba-cbfc09a93aa8" testId="4b6d97ac-148e-f848-1c51-dc3843c3ec73" testName="Tadaol.Domain.Tests.SetupTests.EnvironmentIsReady" computerName="DESKTOP-GDBBPCG" duration="00:00:00.0575573" startTime="2025-11-16T21:07:10.0644468+03:00" endTime="2025-11-16T21:07:10.0644468+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="52b1893a-d122-4881-a3ba-cbfc09a93aa8" />
+    <UnitTestResult executionId="6a26bace-999c-4abe-a20a-62504454f915" testId="d3f9a437-b0c8-b15d-d1c3-a58a802620c5" testName="Tadaol.Domain.Tests.Entities.OrderTests.Order_GetValue_ShouldReturnCorrectValue" computerName="DESKTOP-GDBBPCG" duration="00:00:00.0003234" startTime="2025-11-16T21:07:10.0644193+03:00" endTime="2025-11-16T21:07:10.0644194+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6a26bace-999c-4abe-a20a-62504454f915" />
+    <UnitTestResult executionId="4104eff1-fc36-403f-a679-5c74ca977802" testId="0a81cd2f-1314-05ab-136e-d6b8a5aab3e7" testName="Tadaol.Domain.Tests.Entities.UserAccountAiTests.Account_DepositAndWithdraw_WorkAsExpected" computerName="DESKTOP-GDBBPCG" duration="00:00:00.0064954" startTime="2025-11-16T21:07:10.0642537+03:00" endTime="2025-11-16T21:07:10.0642537+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4104eff1-fc36-403f-a679-5c74ca977802" />
+    <UnitTestResult executionId="fbdc42db-945b-420d-941d-4b596e7fc09b" testId="e6353c60-efe4-4cc7-2f0d-958424519b62" testName="Tadaol.Domain.Tests.Entities.OrderTests.Order_WithEmptyAccountId_ShouldThrowException" computerName="DESKTOP-GDBBPCG" duration="00:00:00.0004977" startTime="2025-11-16T21:07:10.0643321+03:00" endTime="2025-11-16T21:07:10.0643322+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fbdc42db-945b-420d-941d-4b596e7fc09b" />
+    <UnitTestResult executionId="eac46308-5516-4fe5-89ce-368ce0cd4fe3" testId="f172b287-ddf7-c92f-29d1-80139d3f45a6" testName="Tadaol.Domain.Tests.Entities.OrderTests.Order_WithValidData_ShouldCreateSuccessfully" computerName="DESKTOP-GDBBPCG" duration="00:00:00.0103747" startTime="2025-11-16T21:07:10.0643765+03:00" endTime="2025-11-16T21:07:10.0643766+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="eac46308-5516-4fe5-89ce-368ce0cd4fe3" />
+    <UnitTestResult executionId="15342d68-cc3b-4d90-82e2-474cc543d791" testId="a0196296-b59b-e397-740e-a604e21af8d7" testName="Tadaol.Domain.Tests.Entities.UserAccountAiTests.Account_Withdraw_InsufficientFunds_Throws" computerName="DESKTOP-GDBBPCG" duration="00:00:00.0016432" startTime="2025-11-16T21:07:10.0184905+03:00" endTime="2025-11-16T21:07:10.0184906+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="15342d68-cc3b-4d90-82e2-474cc543d791" />
+    <UnitTestResult executionId="0bb5d32f-ded0-486f-be82-5f4ea79a791e" testId="ecac7f7c-99f6-cdb5-6a6a-09a52ed9d252" testName="Tadaol.Domain.Tests.Entities.UserAccountAiTests.VerifyEmail_WithIncorrectToken_ReturnsFalse" computerName="DESKTOP-GDBBPCG" duration="00:00:00.0004011" startTime="2025-11-16T21:07:10.0165396+03:00" endTime="2025-11-16T21:07:10.0165397+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0bb5d32f-ded0-486f-be82-5f4ea79a791e" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Tadaol.Domain.Tests.Entities.OrderTests.Order_WithEmptyAccountId_ShouldThrowException" storage="c:\tadaol-conversion\tests\tadaol.domain.tests\bin\debug\net9.0\tadaol.domain.tests.dll" id="e6353c60-efe4-4cc7-2f0d-958424519b62">
+      <Execution id="fbdc42db-945b-420d-941d-4b596e7fc09b" />
+      <TestMethod codeBase="c:\TADAOL-Conversion\tests\Tadaol.Domain.Tests\bin\Debug\net9.0\Tadaol.Domain.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Tadaol.Domain.Tests.Entities.OrderTests" name="Order_WithEmptyAccountId_ShouldThrowException" />
+    </UnitTest>
+    <UnitTest name="Tadaol.Domain.Tests.SetupTests.EnvironmentIsReady" storage="c:\tadaol-conversion\tests\tadaol.domain.tests\bin\debug\net9.0\tadaol.domain.tests.dll" id="4b6d97ac-148e-f848-1c51-dc3843c3ec73">
+      <Execution id="52b1893a-d122-4881-a3ba-cbfc09a93aa8" />
+      <TestMethod codeBase="c:\TADAOL-Conversion\tests\Tadaol.Domain.Tests\bin\Debug\net9.0\Tadaol.Domain.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Tadaol.Domain.Tests.SetupTests" name="EnvironmentIsReady" />
+    </UnitTest>
+    <UnitTest name="Tadaol.Domain.Tests.Entities.UserAccountAiTests.IsValidPasswordResetToken_WithValidToken_ConsumesToken" storage="c:\tadaol-conversion\tests\tadaol.domain.tests\bin\debug\net9.0\tadaol.domain.tests.dll" id="03e0e9fd-ffed-2c8c-b7ac-564ea8e1ab7c">
+      <Execution id="63ebefb8-fd78-45ed-bcff-e0ea5544d12b" />
+      <TestMethod codeBase="c:\TADAOL-Conversion\tests\Tadaol.Domain.Tests\bin\Debug\net9.0\Tadaol.Domain.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Tadaol.Domain.Tests.Entities.UserAccountAiTests" name="IsValidPasswordResetToken_WithValidToken_ConsumesToken" />
+    </UnitTest>
+    <UnitTest name="Tadaol.Domain.Tests.Entities.UserAccountAiTests.AiAction_Execute_SetsExecutedAndPreventsDoubleExecute" storage="c:\tadaol-conversion\tests\tadaol.domain.tests\bin\debug\net9.0\tadaol.domain.tests.dll" id="8fb1596a-c1fd-3a5b-f989-29cb0e73a671">
+      <Execution id="c5bbfa83-fb1b-4506-ad6e-d84eef46e17a" />
+      <TestMethod codeBase="c:\TADAOL-Conversion\tests\Tadaol.Domain.Tests\bin\Debug\net9.0\Tadaol.Domain.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Tadaol.Domain.Tests.Entities.UserAccountAiTests" name="AiAction_Execute_SetsExecutedAndPreventsDoubleExecute" />
+    </UnitTest>
+    <UnitTest name="Tadaol.Domain.Tests.Entities.OrderTests.Order_GetValue_ShouldReturnCorrectValue" storage="c:\tadaol-conversion\tests\tadaol.domain.tests\bin\debug\net9.0\tadaol.domain.tests.dll" id="d3f9a437-b0c8-b15d-d1c3-a58a802620c5">
+      <Execution id="6a26bace-999c-4abe-a20a-62504454f915" />
+      <TestMethod codeBase="c:\TADAOL-Conversion\tests\Tadaol.Domain.Tests\bin\Debug\net9.0\Tadaol.Domain.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Tadaol.Domain.Tests.Entities.OrderTests" name="Order_GetValue_ShouldReturnCorrectValue" />
+    </UnitTest>
+    <UnitTest name="Tadaol.Domain.Tests.Entities.UserAccountAiTests.VerifyEmail_WithCorrectToken_MarksEmailVerified" storage="c:\tadaol-conversion\tests\tadaol.domain.tests\bin\debug\net9.0\tadaol.domain.tests.dll" id="a77ada25-5f27-b955-5708-9acdb7ea5198">
+      <Execution id="a318236e-e518-4d71-abac-2fdb3833a0db" />
+      <TestMethod codeBase="c:\TADAOL-Conversion\tests\Tadaol.Domain.Tests\bin\Debug\net9.0\Tadaol.Domain.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Tadaol.Domain.Tests.Entities.UserAccountAiTests" name="VerifyEmail_WithCorrectToken_MarksEmailVerified" />
+    </UnitTest>
+    <UnitTest name="Tadaol.Domain.Tests.Entities.UserAccountAiTests.Account_DepositAndWithdraw_WorkAsExpected" storage="c:\tadaol-conversion\tests\tadaol.domain.tests\bin\debug\net9.0\tadaol.domain.tests.dll" id="0a81cd2f-1314-05ab-136e-d6b8a5aab3e7">
+      <Execution id="4104eff1-fc36-403f-a679-5c74ca977802" />
+      <TestMethod codeBase="c:\TADAOL-Conversion\tests\Tadaol.Domain.Tests\bin\Debug\net9.0\Tadaol.Domain.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Tadaol.Domain.Tests.Entities.UserAccountAiTests" name="Account_DepositAndWithdraw_WorkAsExpected" />
+    </UnitTest>
+    <UnitTest name="Tadaol.Domain.Tests.Entities.UserAccountAiTests.IsValidPasswordResetToken_WithExpiredToken_ReturnsFalse" storage="c:\tadaol-conversion\tests\tadaol.domain.tests\bin\debug\net9.0\tadaol.domain.tests.dll" id="d7bcf065-6235-1720-b184-b7d873436154">
+      <Execution id="8fd69a5e-b09f-4b17-bd4f-b6cd186ca365" />
+      <TestMethod codeBase="c:\TADAOL-Conversion\tests\Tadaol.Domain.Tests\bin\Debug\net9.0\Tadaol.Domain.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Tadaol.Domain.Tests.Entities.UserAccountAiTests" name="IsValidPasswordResetToken_WithExpiredToken_ReturnsFalse" />
+    </UnitTest>
+    <UnitTest name="Tadaol.Domain.Tests.Entities.OrderTests.Order_Fill_ShouldSetStatusToFilled" storage="c:\tadaol-conversion\tests\tadaol.domain.tests\bin\debug\net9.0\tadaol.domain.tests.dll" id="0bac7053-43ae-5aaa-cfe9-3a67dde768f5">
+      <Execution id="b0a9aaae-ec07-4c72-a646-860662c54dae" />
+      <TestMethod codeBase="c:\TADAOL-Conversion\tests\Tadaol.Domain.Tests\bin\Debug\net9.0\Tadaol.Domain.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Tadaol.Domain.Tests.Entities.OrderTests" name="Order_Fill_ShouldSetStatusToFilled" />
+    </UnitTest>
+    <UnitTest name="Tadaol.Domain.Tests.UnitTest1.Test1" storage="c:\tadaol-conversion\tests\tadaol.domain.tests\bin\debug\net9.0\tadaol.domain.tests.dll" id="c9d37f63-c281-3a47-1709-f437c20426e7">
+      <Execution id="5ab9b54c-9390-4f0a-adef-09932c9840bb" />
+      <TestMethod codeBase="c:\TADAOL-Conversion\tests\Tadaol.Domain.Tests\bin\Debug\net9.0\Tadaol.Domain.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Tadaol.Domain.Tests.UnitTest1" name="Test1" />
+    </UnitTest>
+    <UnitTest name="Tadaol.Domain.Tests.Entities.UserAccountAiTests.VerifyEmail_WithIncorrectToken_ReturnsFalse" storage="c:\tadaol-conversion\tests\tadaol.domain.tests\bin\debug\net9.0\tadaol.domain.tests.dll" id="ecac7f7c-99f6-cdb5-6a6a-09a52ed9d252">
+      <Execution id="0bb5d32f-ded0-486f-be82-5f4ea79a791e" />
+      <TestMethod codeBase="c:\TADAOL-Conversion\tests\Tadaol.Domain.Tests\bin\Debug\net9.0\Tadaol.Domain.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Tadaol.Domain.Tests.Entities.UserAccountAiTests" name="VerifyEmail_WithIncorrectToken_ReturnsFalse" />
+    </UnitTest>
+    <UnitTest name="Tadaol.Domain.Tests.Entities.OrderTests.Order_Cancel_ShouldSetStatusToCancelled" storage="c:\tadaol-conversion\tests\tadaol.domain.tests\bin\debug\net9.0\tadaol.domain.tests.dll" id="8a0f752a-2204-f776-e010-db43f9c1b5a8">
+      <Execution id="377cc194-391b-46d9-bd9f-59be1ce16522" />
+      <TestMethod codeBase="c:\TADAOL-Conversion\tests\Tadaol.Domain.Tests\bin\Debug\net9.0\Tadaol.Domain.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Tadaol.Domain.Tests.Entities.OrderTests" name="Order_Cancel_ShouldSetStatusToCancelled" />
+    </UnitTest>
+    <UnitTest name="Tadaol.Domain.Tests.Entities.UserAccountAiTests.Account_Withdraw_InsufficientFunds_Throws" storage="c:\tadaol-conversion\tests\tadaol.domain.tests\bin\debug\net9.0\tadaol.domain.tests.dll" id="a0196296-b59b-e397-740e-a604e21af8d7">
+      <Execution id="15342d68-cc3b-4d90-82e2-474cc543d791" />
+      <TestMethod codeBase="c:\TADAOL-Conversion\tests\Tadaol.Domain.Tests\bin\Debug\net9.0\Tadaol.Domain.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Tadaol.Domain.Tests.Entities.UserAccountAiTests" name="Account_Withdraw_InsufficientFunds_Throws" />
+    </UnitTest>
+    <UnitTest name="Tadaol.Domain.Tests.Entities.OrderTests.Order_WithValidData_ShouldCreateSuccessfully" storage="c:\tadaol-conversion\tests\tadaol.domain.tests\bin\debug\net9.0\tadaol.domain.tests.dll" id="f172b287-ddf7-c92f-29d1-80139d3f45a6">
+      <Execution id="eac46308-5516-4fe5-89ce-368ce0cd4fe3" />
+      <TestMethod codeBase="c:\TADAOL-Conversion\tests\Tadaol.Domain.Tests\bin\Debug\net9.0\Tadaol.Domain.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Tadaol.Domain.Tests.Entities.OrderTests" name="Order_WithValidData_ShouldCreateSuccessfully" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="03e0e9fd-ffed-2c8c-b7ac-564ea8e1ab7c" executionId="63ebefb8-fd78-45ed-bcff-e0ea5544d12b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c9d37f63-c281-3a47-1709-f437c20426e7" executionId="5ab9b54c-9390-4f0a-adef-09932c9840bb" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a77ada25-5f27-b955-5708-9acdb7ea5198" executionId="a318236e-e518-4d71-abac-2fdb3833a0db" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8fb1596a-c1fd-3a5b-f989-29cb0e73a671" executionId="c5bbfa83-fb1b-4506-ad6e-d84eef46e17a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0bac7053-43ae-5aaa-cfe9-3a67dde768f5" executionId="b0a9aaae-ec07-4c72-a646-860662c54dae" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8a0f752a-2204-f776-e010-db43f9c1b5a8" executionId="377cc194-391b-46d9-bd9f-59be1ce16522" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d7bcf065-6235-1720-b184-b7d873436154" executionId="8fd69a5e-b09f-4b17-bd4f-b6cd186ca365" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4b6d97ac-148e-f848-1c51-dc3843c3ec73" executionId="52b1893a-d122-4881-a3ba-cbfc09a93aa8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d3f9a437-b0c8-b15d-d1c3-a58a802620c5" executionId="6a26bace-999c-4abe-a20a-62504454f915" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0a81cd2f-1314-05ab-136e-d6b8a5aab3e7" executionId="4104eff1-fc36-403f-a679-5c74ca977802" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e6353c60-efe4-4cc7-2f0d-958424519b62" executionId="fbdc42db-945b-420d-941d-4b596e7fc09b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f172b287-ddf7-c92f-29d1-80139d3f45a6" executionId="eac46308-5516-4fe5-89ce-368ce0cd4fe3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a0196296-b59b-e397-740e-a604e21af8d7" executionId="15342d68-cc3b-4d90-82e2-474cc543d791" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ecac7f7c-99f6-cdb5-6a6a-09a52ed9d252" executionId="0bb5d32f-ded0-486f-be82-5f4ea79a791e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="14" executed="14" passed="14" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 9.0.11)&#xD;
+[xUnit.net 00:00:00.24]   Discovering: Tadaol.Domain.Tests&#xD;
+[xUnit.net 00:00:00.33]   Discovered:  Tadaol.Domain.Tests&#xD;
+[xUnit.net 00:00:00.33]   Starting:    Tadaol.Domain.Tests&#xD;
+[xUnit.net 00:00:00.65]   Finished:    Tadaol.Domain.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

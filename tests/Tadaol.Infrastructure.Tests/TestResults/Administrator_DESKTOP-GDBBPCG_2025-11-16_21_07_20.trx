@@ -1,0 +1,64 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="de25aa98-5564-4e0c-b760-70403705e7e7" name="Administrator@DESKTOP-GDBBPCG 2025-11-16 21:07:20" runUser="DESKTOP-GDBBPCG\Administrator" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2025-11-16T21:07:20.5503491+03:00" queuing="2025-11-16T21:07:20.5503495+03:00" start="2025-11-16T21:07:17.7416521+03:00" finish="2025-11-16T21:07:22.1366578+03:00" />
+  <TestSettings name="default" id="5394586c-1a97-4084-bf1c-3f3248a59783">
+    <Deployment runDeploymentRoot="Administrator_DESKTOP-GDBBPCG_2025-11-16_21_07_20" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="92f205ad-4315-4f4a-bc60-7d33203eb612" testId="76dadb6a-ae49-c3c0-81ee-36e86aa80984" testName="Tadaol.Infrastructure.Tests.Repositories.AccountRepositoryTests.AddAsync_ShouldAddAccount" computerName="DESKTOP-GDBBPCG" duration="00:00:02.0873569" startTime="2025-11-16T21:07:21.6630850+03:00" endTime="2025-11-16T21:07:21.6630854+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="92f205ad-4315-4f4a-bc60-7d33203eb612" />
+    <UnitTestResult executionId="37bd7565-e36c-4c46-8938-9a161775fd4c" testId="1d6957c3-6491-7eee-cdca-b5f1e550d939" testName="Tadaol.Infrastructure.Tests.Repositories.AccountRepositoryTests.GetByIdAsync_ShouldReturnNull_WhenNotExists" computerName="DESKTOP-GDBBPCG" duration="00:00:00.0058337" startTime="2025-11-16T21:07:21.9915085+03:00" endTime="2025-11-16T21:07:21.9915090+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="37bd7565-e36c-4c46-8938-9a161775fd4c" />
+    <UnitTestResult executionId="8c0bacde-2178-43b8-ab0d-47b6ca3f6070" testId="75204043-a424-98da-ed0b-6e9f71e20b3c" testName="Tadaol.Infrastructure.Tests.UnitTest1.Test1" computerName="DESKTOP-GDBBPCG" duration="00:00:00.0026363" startTime="2025-11-16T21:07:19.5836953+03:00" endTime="2025-11-16T21:07:19.5837189+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8c0bacde-2178-43b8-ab0d-47b6ca3f6070" />
+    <UnitTestResult executionId="7953ce1b-a97b-4543-9e33-9e12f0f411f7" testId="f7340184-bf3f-d417-3ced-a51b2303c1db" testName="Tadaol.Infrastructure.Tests.Repositories.AccountRepositoryTests.GetActiveAccountsAsync_ShouldReturnActiveAccounts" computerName="DESKTOP-GDBBPCG" duration="00:00:00.0641296" startTime="2025-11-16T21:07:22.0557496+03:00" endTime="2025-11-16T21:07:22.0557501+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7953ce1b-a97b-4543-9e33-9e12f0f411f7" />
+    <UnitTestResult executionId="7f2de285-8a86-4f7d-ad86-6317c9289b91" testId="d86f2095-f689-ff00-5c5a-51a346a55efe" testName="Tadaol.Infrastructure.Tests.Repositories.AccountRepositoryTests.GetByUserIdAsync_ShouldReturnAccount" computerName="DESKTOP-GDBBPCG" duration="00:00:00.2571450" startTime="2025-11-16T21:07:21.9339896+03:00" endTime="2025-11-16T21:07:21.9339901+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7f2de285-8a86-4f7d-ad86-6317c9289b91" />
+    <UnitTestResult executionId="565f4013-580c-424d-a428-787f05e15469" testId="5b4c75bc-4d30-e1f6-c3ee-26fa95ff0f76" testName="Tadaol.Infrastructure.Tests.Repositories.AccountRepositoryTests.GetByIdAsync_ShouldReturnAccount_WhenExists" computerName="DESKTOP-GDBBPCG" duration="00:00:00.0660903" startTime="2025-11-16T21:07:21.9854283+03:00" endTime="2025-11-16T21:07:21.9854288+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="565f4013-580c-424d-a428-787f05e15469" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Tadaol.Infrastructure.Tests.Repositories.AccountRepositoryTests.GetByUserIdAsync_ShouldReturnAccount" storage="c:\tadaol-conversion\tests\tadaol.infrastructure.tests\bin\debug\net9.0\tadaol.infrastructure.tests.dll" id="d86f2095-f689-ff00-5c5a-51a346a55efe">
+      <Execution id="7f2de285-8a86-4f7d-ad86-6317c9289b91" />
+      <TestMethod codeBase="c:\TADAOL-Conversion\tests\Tadaol.Infrastructure.Tests\bin\Debug\net9.0\Tadaol.Infrastructure.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Tadaol.Infrastructure.Tests.Repositories.AccountRepositoryTests" name="GetByUserIdAsync_ShouldReturnAccount" />
+    </UnitTest>
+    <UnitTest name="Tadaol.Infrastructure.Tests.UnitTest1.Test1" storage="c:\tadaol-conversion\tests\tadaol.infrastructure.tests\bin\debug\net9.0\tadaol.infrastructure.tests.dll" id="75204043-a424-98da-ed0b-6e9f71e20b3c">
+      <Execution id="8c0bacde-2178-43b8-ab0d-47b6ca3f6070" />
+      <TestMethod codeBase="c:\TADAOL-Conversion\tests\Tadaol.Infrastructure.Tests\bin\Debug\net9.0\Tadaol.Infrastructure.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Tadaol.Infrastructure.Tests.UnitTest1" name="Test1" />
+    </UnitTest>
+    <UnitTest name="Tadaol.Infrastructure.Tests.Repositories.AccountRepositoryTests.GetActiveAccountsAsync_ShouldReturnActiveAccounts" storage="c:\tadaol-conversion\tests\tadaol.infrastructure.tests\bin\debug\net9.0\tadaol.infrastructure.tests.dll" id="f7340184-bf3f-d417-3ced-a51b2303c1db">
+      <Execution id="7953ce1b-a97b-4543-9e33-9e12f0f411f7" />
+      <TestMethod codeBase="c:\TADAOL-Conversion\tests\Tadaol.Infrastructure.Tests\bin\Debug\net9.0\Tadaol.Infrastructure.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Tadaol.Infrastructure.Tests.Repositories.AccountRepositoryTests" name="GetActiveAccountsAsync_ShouldReturnActiveAccounts" />
+    </UnitTest>
+    <UnitTest name="Tadaol.Infrastructure.Tests.Repositories.AccountRepositoryTests.GetByIdAsync_ShouldReturnAccount_WhenExists" storage="c:\tadaol-conversion\tests\tadaol.infrastructure.tests\bin\debug\net9.0\tadaol.infrastructure.tests.dll" id="5b4c75bc-4d30-e1f6-c3ee-26fa95ff0f76">
+      <Execution id="565f4013-580c-424d-a428-787f05e15469" />
+      <TestMethod codeBase="c:\TADAOL-Conversion\tests\Tadaol.Infrastructure.Tests\bin\Debug\net9.0\Tadaol.Infrastructure.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Tadaol.Infrastructure.Tests.Repositories.AccountRepositoryTests" name="GetByIdAsync_ShouldReturnAccount_WhenExists" />
+    </UnitTest>
+    <UnitTest name="Tadaol.Infrastructure.Tests.Repositories.AccountRepositoryTests.AddAsync_ShouldAddAccount" storage="c:\tadaol-conversion\tests\tadaol.infrastructure.tests\bin\debug\net9.0\tadaol.infrastructure.tests.dll" id="76dadb6a-ae49-c3c0-81ee-36e86aa80984">
+      <Execution id="92f205ad-4315-4f4a-bc60-7d33203eb612" />
+      <TestMethod codeBase="c:\TADAOL-Conversion\tests\Tadaol.Infrastructure.Tests\bin\Debug\net9.0\Tadaol.Infrastructure.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Tadaol.Infrastructure.Tests.Repositories.AccountRepositoryTests" name="AddAsync_ShouldAddAccount" />
+    </UnitTest>
+    <UnitTest name="Tadaol.Infrastructure.Tests.Repositories.AccountRepositoryTests.GetByIdAsync_ShouldReturnNull_WhenNotExists" storage="c:\tadaol-conversion\tests\tadaol.infrastructure.tests\bin\debug\net9.0\tadaol.infrastructure.tests.dll" id="1d6957c3-6491-7eee-cdca-b5f1e550d939">
+      <Execution id="37bd7565-e36c-4c46-8938-9a161775fd4c" />
+      <TestMethod codeBase="c:\TADAOL-Conversion\tests\Tadaol.Infrastructure.Tests\bin\Debug\net9.0\Tadaol.Infrastructure.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Tadaol.Infrastructure.Tests.Repositories.AccountRepositoryTests" name="GetByIdAsync_ShouldReturnNull_WhenNotExists" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="76dadb6a-ae49-c3c0-81ee-36e86aa80984" executionId="92f205ad-4315-4f4a-bc60-7d33203eb612" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1d6957c3-6491-7eee-cdca-b5f1e550d939" executionId="37bd7565-e36c-4c46-8938-9a161775fd4c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="75204043-a424-98da-ed0b-6e9f71e20b3c" executionId="8c0bacde-2178-43b8-ab0d-47b6ca3f6070" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f7340184-bf3f-d417-3ced-a51b2303c1db" executionId="7953ce1b-a97b-4543-9e33-9e12f0f411f7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d86f2095-f689-ff00-5c5a-51a346a55efe" executionId="7f2de285-8a86-4f7d-ad86-6317c9289b91" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5b4c75bc-4d30-e1f6-c3ee-26fa95ff0f76" executionId="565f4013-580c-424d-a428-787f05e15469" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="6" executed="6" passed="6" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 9.0.11)&#xD;
+[xUnit.net 00:00:00.22]   Discovering: Tadaol.Infrastructure.Tests&#xD;
+[xUnit.net 00:00:00.27]   Discovered:  Tadaol.Infrastructure.Tests&#xD;
+[xUnit.net 00:00:00.27]   Starting:    Tadaol.Infrastructure.Tests&#xD;
+[xUnit.net 00:00:03.09]   Finished:    Tadaol.Infrastructure.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

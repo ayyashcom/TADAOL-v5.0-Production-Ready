@@ -1,6 +1,0 @@
-2025-11-29 05:27:43 UTC - API Connection Test Log
-Application: Tadaol.API
-URL: http://localhost:7001
-Database: tadaol_db (SQL Server)
-Status: SUCCESS
-Result: Database connection established, API running normally

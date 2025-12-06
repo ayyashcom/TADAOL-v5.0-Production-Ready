@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tadaol-api
+spec:
+  replicas: 3  # Horizontal scaling
+  selector:
+    matchLabels:
+      app: tadaol-api
+  template:
+    metadata:
+      labels:
+        app: tadaol-api
+    spec:
+      containers:
+      - name: api
+        image: tadaol-api:latest  # Build & push to registry (e.g., Docker Hub)
+        ports:
+          - containerPort: 80
+        env:
+          - name: DB_CONNECTION
+            valueFrom:
+              secretKeyRef:
+                name: db-secret
+                key: connection
+        resources:
+          limits:
+            memory: "500Mi"
+            cpu: "500m"
+          requests:
+            memory: "250Mi"
+            cpu: "250m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tadaol-api-service
+spec:
+  selector:
+    app: tadaol-api
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80
+  type: LoadBalancer

@@ -1,0 +1,15 @@
+{
+  "name": "tadaol-platform",
+  "version": "5.0.0",
+  "description": "TADAOL v5.0 - منصة تداول احترافية",
+  "scripts": {
+    "smoke": "powershell -ExecutionPolicy Bypass -File ./tests/smoke/smoke-test.ps1",
+    "smoke:verbose": "powershell -ExecutionPolicy Bypass -File ./tests/smoke/smoke-test.ps1 -Verbose",
+    "start": "cd src/Tadaol.API && dotnet run --urls \"http://localhost:7002\"",
+    "build": "dotnet build TadaolTradingPlatform.sln",
+    "test": "dotnet test"
+  },
+  "keywords": ["trading", "api", "dotnet", "taodol"],
+  "author": "TADAOL Team",
+  "license": "MIT"
+}

@@ -1,5 +1,0 @@
-2025-11-29 05:27:43 UTC - Final Table List
-Database: tadaol_db
-Query: SELECT TABLE_NAME FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA = 'dbo'
-Result: 21 tables created
-Tables: __EFMigrationsHistory, Accounts, AiActions, AiModelPerformanceLogs, DataProviderSettings, IndicatorSettings, MarketDataX, Money, NewsDetectorSettings, Orders, PairSelectionSettings, PortfolioStrategies, Positions, Strategies, StrategySettings, SystemDefaults, Tenants, TradeAudits, Trades, TradingLevels, Users

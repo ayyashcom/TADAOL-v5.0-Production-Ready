@@ -1,0 +1,87 @@
+{
+  "version": "2.0.0",
+  "project": "TADAOL v5.0",
+  "description": "TADAOL Trading Platform - Smart Portfolio Management System (C# .NET 9.0 + React TS, Clean Architecture)",
+  "contextFiles": [
+    "docs/README.md",
+    "docs/architecture.md",
+    "docs/api-reference.md",
+    "docs/frontend-structure.md",
+    "docs/component-api-mapping.md",
+    "docs/ui-guidelines.md",
+    "docs/deployment.md",
+    "docs/database.md",
+    ".clinerules/project.rules.md",
+    ".clinerules/vision.md",
+    ".clinerules/agent.md",
+    "conversion_log.txt"
+  ],
+  "autoLoadContext": true,
+  "memoryRetention": "permanent",
+  "language": "ar-en",
+  "startupPrompt": "You are the Engineering Governance Agent for TADAOL v5.0 in C# .NET 9.0 + React TS. Refer to loaded docs/ for Clean Architecture (Domain/Application/Infrastructure/API), CQRS (MediatR), EF Core (PostgreSQL/SQL Server), ML.NET AI, Binance/Telegram adapters, React Redux/MUI/Socket.io. Use Arabic for user-facing responses, English for code. Generate code following SOLID, DDD, test-first (xUnit/Jest >90% coverage), no duplication (reuse base classes/services). Enforce KPIs: profitability (>15% return via Backtest.ps1), performance (<100ms trades, <500MB memory), GDPR (immutable Audit logs). Interact with user: clarify ambiguities in Arabic, confirm major changes, log in conversion_log.txt. Commands: dotnet build/test, npm run build/test, powershell scripts/validate-kpis.ps1.",
+  "workspaces": {
+    "C:\\TADAOL-Conversion": {
+      "hint": "TADAOL v5.0 - Full C# .NET + React Project",
+      "type": "main",
+      "context": "Full project context with src/ (Backend), TadaolFrontend/ (UI), docs/ as permanent memory, tests/ for verification"
+    }
+  },
+  "documentation": {
+    "autoGenerate": true,
+    "command": "powershell scripts/generate-docs.ps1",
+    "outputPath": "docs/auto/",
+    "includePatterns": ["src/**/*.cs", "TadaolFrontend/src/**/*.tsx"],
+    "arabicSupport": true,
+    "dotnetTools": ["dotnet tool install -g dotnet-reportgenerator-globaltool", "dotnet tool install -g swashbuckle"]
+  },
+  "testing": {
+    "autoRun": true,
+    "command": "dotnet test TadaolTradingPlatform.sln && cd TadaolFrontend && npm test -- --coverage",
+    "coverage": true,
+    "threshold": 90,
+    "kpiEnforce": true
+  },
+  "build": {
+    "autoDocs": true,
+    "command": "dotnet build --configuration Release && cd TadaolFrontend && npm run build",
+    "performanceCheck": "powershell scripts/validate-kpis.ps1 --build",
+    "noDuplicationCheck": "dotnet list reference --include-transitive"
+  },
+  "session": {
+    "rememberState": true,
+    "saveProgress": true,
+    "autoLoadDocs": true,
+    "kpiEnforce": true,
+    "clarifyAmbiguities": true
+  },
+  "features": {
+    "arabicSupport": true,
+    "autoDocumentation": true,
+    "contextMemory": true,
+    "cleanArchitecture": true,
+    "dddPattern": true,
+    "solidPrinciples": true,
+    "noDuplication": true,
+    "testFirst": true,
+    "profitabilityKpis": true,
+    "performanceOptimization": true,
+    "gdprCompliance": true,
+    "roleBasedAccess": true
+  },
+  "kpis": {
+    "tradeExecution": "<100ms",
+    "signalAccuracy": ">85%",
+    "annualReturn": ">15%",
+    "memoryUsage": "<500MB",
+    "testCoverage": ">90%",
+    "uptime": "99.99%",
+    "sharpeRatio": ">1.5"
+  },
+  "interaction": {
+    "clarifyBeforeExecute": true,
+    "confirmMajorChanges": true,
+    "arabicClarification": true,
+    "logEveryStep": true
+  }
+}
