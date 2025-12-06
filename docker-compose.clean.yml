@@ -1,0 +1,99 @@
+# 🐳 Docker Compose - Clean Environment
+# إصدار نظيف مع مرجعية واحدة لقاعدة البيانات
+# أفضل الممارسات للتطوير والإنتاج
+
+services:
+  # 🗄️ PostgreSQL Database
+  postgres:
+    image: postgres:16-alpine
+    container_name: tadaol-postgres
+    environment:
+      POSTGRES_DB: tadaol_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 12345
+      POSTGRES_INITDB_ARGS: "--encoding=UTF-8 --lc-collate=C --lc-ctype=C"
+    ports:
+      - "5432:5432"
+    volumes:
+      # مرجعية واحدة وموحدة لقاعدة البيانات
+      - postgres_data:/var/lib/postgresql/data
+      # تهيئة قاعدة البيانات
+      - ./init-db-clean.sql:/docker-entrypoint-initdb.d/init-db.sql
+    networks:
+      - tadaol-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d tadaol_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  # 🧠 Redis Cache
+  redis:
+    image: redis:7-alpine
+    container_name: tadaol-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      # مرجعية واحدة لـ Redis
+      - redis_data:/data
+    networks:
+      - tadaol-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    command: redis-server --appendonly yes --maxmemory 256mb --maxmemory-policy allkeys-lru
+
+  # 🔍 Adminer - Database Management
+  adminer:
+    image: adminer:latest
+    container_name: tadaol-adminer
+    ports:
+      - "8080:8080"
+    environment:
+      ADMINER_DEFAULT_SERVER: postgres
+      ADMINER_DEFAULT_DB: tadaol_db
+      ADMINER_DEFAULT_USER: postgres
+    networks:
+      - tadaol-network
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+# 🗄️ Volumes - مرجعيات موحدة
+volumes:
+  # قاعدة البيانات الرئيسية - مرجعية واحدة فقط
+  postgres_data:
+    name: tadaol_postgres_data
+    driver: local
+    labels:
+      com.tadaol.volume: "database"
+      com.tadaol.environment: "development"
+      com.tadaol.created: "2025-11-23"
+      com.tadaol.purpose: "primary-database-storage"
+  
+  # Redis cache - مرجعية واحدة فقط
+  redis_data:
+    name: tadaol_redis_data
+    driver: local
+    labels:
+      com.tadaol.volume: "cache"
+      com.tadaol.environment: "development"
+      com.tadaol.created: "2025-11-23"
+      com.tadaol.purpose: "redis-cache-storage"
+
+# 🌐 Networks
+networks:
+  tadaol-network:
+    name: tadaol-network
+    driver: bridge
+    labels:
+      com.tadaol.network: "main"
+      com.tadaol.environment: "development"
+      com.tadaol.created: "2025-11-23"

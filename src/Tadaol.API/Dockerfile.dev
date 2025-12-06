@@ -1,0 +1,27 @@
+# Development Dockerfile for Backend
+# Supports hot-reload and debugging
+
+FROM mcr.microsoft.com/dotnet/sdk:9.0-alpine
+
+WORKDIR /app
+
+# Install debugging tools
+RUN apk add --no-cache git curl
+
+# Copy solution file and projects
+COPY TadaolTradingPlatform.sln ./
+COPY src ./src
+COPY tests ./tests
+
+# Restore packages
+RUN dotnet restore
+
+# Set environment
+ENV ASPNETCORE_ENVIRONMENT=Development
+ENV ASPNETCORE_URLS=http://+:7001
+
+# Expose port
+EXPOSE 7001
+
+# Set entrypoint
+ENTRYPOINT ["dotnet", "run", "--project", "src/Tadaol.API/Tadaol.API.csproj", "--configuration", "Debug"]

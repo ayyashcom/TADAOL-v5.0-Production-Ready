@@ -1,0 +1,345 @@
+name: 🏗️ Build and Test
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+env:
+  DOTNET_VERSION: '9.0.x'
+  NODE_VERSION: '20'
+  COVERAGE_THRESHOLD: 95
+
+jobs:
+  test-backend:
+    name: 🧪 Backend Tests
+    runs-on: ubuntu-latest
+    
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: tadaol_test
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 5432:5432
+      
+      redis:
+        image: redis:7-alpine
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 6379:6379
+
+    steps:
+    - name: 📥 Checkout Code
+      uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+
+    - name: 🐢 Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: ${{ env.DOTNET_VERSION }}
+
+    - name: 📦 Cache NuGet
+      uses: actions/cache@v4
+      with:
+        path: ~/.nuget/packages
+        key: ${{ runner.os }}-nuget-${{ hashFiles('**/*.csproj') }}
+        restore-keys: |
+          ${{ runner.os }}-nuget-
+
+    - name: 📦 Restore Dependencies
+      run: dotnet restore
+
+    - name: 🔍 SonarCloud Scan
+      uses: SonarSource/sonarcloud-github-action@master
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+
+    - name: 🏗️ Build Solution
+      run: dotnet build --no-restore --configuration Release
+
+    - name: 🧪 Run Unit Tests
+      run: |
+        dotnet test \
+          tests/Tadaol.Domain.Tests \
+          tests/Tadaol.Application.Tests \
+          tests/Tadaol.Infrastructure.Tests \
+          --configuration Release \
+          --no-build \
+          --logger "trx;LogFileName=test_results.trx" \
+          --collect:"XPlat Code Coverage" \
+          --results-directory ./test-results
+
+    - name: 🧪 Run Integration Tests
+      run: |
+        dotnet test \
+          tests/Tadaol.API.IntegrationTests \
+          --configuration Release \
+          --no-build \
+          --logger "trx;LogFileName=integration_test_results.trx" \
+          --results-directory ./test-results
+      env:
+        ConnectionStrings__DefaultConnection: Host=localhost;Port=5432;Database=tadaol_test;Username=postgres;Password=postgres;
+        Redis__ConnectionString: localhost:6379
+
+    - name: 📊 Generate Coverage Report
+      run: |
+        dotnet tool install -g dotnet-reportgenerator-globaltool
+        reportgenerator \
+          -reports:"./test-results/**/coverage.cobertura.xml" \
+          -targetdir:"./coverage-report" \
+          -reporttypes:"Cobertura;Html;Badges" \
+          -assemblyfilters:"-Tadaol.AI.Tests" \
+          -classfilters:"-Tests"
+
+    - name: 📈 Check Coverage Threshold
+      run: |
+        COVERAGE=$(grep -o 'LineCoverage="[0-9.]*\.[0-9]*"' ./coverage-report/Cobertura.xml | grep -o '[0-9]*\.[0-9]*' | head -1)
+        echo "Current coverage: $COVERAGE%"
+        if (( $(echo "$COVERAGE < ${{ env.COVERAGE_THRESHOLD }}" | bc -l) )); then
+          echo "❌ Coverage $COVERAGE% is below threshold ${{ env.COVERAGE_THRESHOLD }}%"
+          exit 1
+        else
+          echo "✅ Coverage $COVERAGE% meets threshold ${{ env.COVERAGE_THRESHOLD }}%"
+        fi
+
+    - name: 📤 Upload Coverage to Codecov
+      uses: codecov/codecov-action@v4
+      with:
+        file: ./coverage-report/Cobertura.xml
+        flags: unittests
+        name: codecov-umbrella
+
+    - name: 📋 Upload Test Results
+      uses: actions/upload-artifact@v4
+      if: always()
+      with:
+        name: test-results
+        path: |
+          ./test-results/**/*.trx
+          ./coverage-report/**
+
+  test-frontend:
+    name: 🎨 Frontend Tests
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: 📥 Checkout Code
+      uses: actions/checkout@v4
+
+    - name: 🟢 Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: ${{ env.NODE_VERSION }}
+        cache: 'npm'
+        cache-dependency-path: TadaolFrontend/package-lock.json
+
+    - name: 📦 Install Dependencies
+      working-directory: ./TadaolFrontend
+      run: npm ci
+
+    - name: 🔍 Lint Code
+      working-directory: ./TadaolFrontend
+      run: |
+        npm run lint
+        npm run type-check
+
+    - name: 🧪 Run Tests
+      working-directory: ./TadaolFrontend
+      run: npm test -- --coverage --watchAll=false
+
+    - name: 🏗️ Build Application
+      working-directory: ./TadaolFrontend
+      run: npm run build
+
+    - name: 📤 Upload Coverage
+      uses: codecov/codecov-action@v4
+      with:
+        file: ./TadaolFrontend/coverage/lcov.info
+        flags: frontend
+        name: codecov-frontend
+
+  security-scan:
+    name: 🔒 Security Scan
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: 📥 Checkout Code
+      uses: actions/checkout@v4
+
+    - name: 🔍 Run Trivy Vulnerability Scanner
+      uses: aquasecurity/trivy-action@master
+      with:
+        scan-type: 'fs'
+        scan-ref: '.'
+        format: 'sarif'
+        output: 'trivy-results.sarif'
+
+    - name: 📤 Upload Trivy Results
+      uses: github/codeql-action/upload-sarif@v3
+      with:
+        sarif_file: 'trivy-results.sarif'
+
+    - name: 🔍 OWASP ZAP Baseline Scan
+      run: |
+        docker run --rm -t owasp/zap2docker-stable zap-baseline.py \
+          -t http://localhost:5000 \
+          -I || true
+
+  code-quality:
+    name: ✨ Code Quality
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: 📥 Checkout Code
+      uses: actions/checkout@v4
+
+    - name: 🐢 Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: ${{ env.DOTNET_VERSION }}
+
+    - name: 🔍 Install ReSharper CLI
+      run: |
+        wget -O jb.zip "https://download.jetbrains.com/resharper/ReSharperUltimate/2023.3/JetBrains.ReSharper.CommandLineTools.2023.3.zip"
+        unzip jb.zip -d jb
+        chmod +x jb/jb
+
+    - name: 🔍 Run ReSharper Inspection
+      run: |
+        jb/jb inspect-code \
+          src/Tadaol.sln \
+          --output=inspect-code.xml \
+          --format=Xml \
+          --profile="Full Inspection"
+
+    - name: 🔍 Install StyleCop Analyzer
+      run: dotnet add package StyleCop.Analyzers
+
+    - name: 🔍 Run StyleCop Analysis
+      run: |
+        dotnet build \
+          src/Tadaol.sln \
+          --no-restore \
+          --configuration Release \
+          /p:RunAnalyzers=true \
+          /p:TreatWarningsAsErrors=true
+
+    - name: 📊 Format Check
+      run: |
+        dotnet format --verify-no-changes --verbosity diagnostic
+
+    - name: 📤 Upload Quality Reports
+      uses: actions/upload-artifact@v4
+      with:
+        name: code-quality-reports
+        path: |
+          ./inspect-code.xml
+          **/*bin/**/*.warnings.txt
+
+  build-docker:
+    name: 🐳 Build Docker Images
+    runs-on: ubuntu-latest
+    needs: [test-backend, test-frontend, security-scan, code-quality]
+    if: github.ref == 'refs/heads/main'
+
+    steps:
+    - name: 📥 Checkout Code
+      uses: actions/checkout@v4
+
+    - name: 🐳 Set up Docker Buildx
+      uses: docker/setup-buildx-action@v3
+
+    - name: 🔐 Log in to GitHub Container Registry
+      uses: docker/login-action@v3
+      with:
+        registry: ghcr.io
+        username: ${{ github.actor }}
+        password: ${{ secrets.GITHUB_TOKEN }}
+
+    - name: 📋 Extract Metadata
+      id: meta
+      uses: docker/metadata-action@v5
+      with:
+        images: ghcr.io/${{ github.repository }}
+        tags: |
+          type=ref,event=branch
+          type=ref,event=pr
+          type=semver,pattern={{version}}
+          type=semver,pattern={{major}}.{{minor}}
+          type=sha,prefix={{branch}}-
+
+    - name: 🐳 Build and Push API Image
+      uses: docker/build-push-action@v5
+      with:
+        context: .
+        file: ./src/Tadaol.API/Dockerfile.multi-stage
+        push: true
+        tags: |
+          ghcr.io/${{ github.repository }}/api:${{ steps.meta.outputs.version }}
+          ghcr.io/${{ github.repository }}/api:latest
+        labels: ${{ steps.meta.outputs.labels }}
+        cache-from: type=gha
+        cache-to: type=gha,mode=max
+        platforms: linux/amd64,linux/arm64
+
+    - name: 🐳 Build and Push Frontend Image
+      uses: docker/build-push-action@v5
+      with:
+        context: ./TadaolFrontend
+        push: true
+        tags: |
+          ghcr.io/${{ github.repository }}/frontend:${{ steps.meta.outputs.version }}
+          ghcr.io/${{ github.repository }}/frontend:latest
+        labels: ${{ steps.meta.outputs.labels }}
+        cache-from: type=gha
+        cache-to: type=gha,mode=max
+        platforms: linux/amd64,linux/arm64
+
+  notify:
+    name: 📢 Notify Results
+    runs-on: ubuntu-latest
+    needs: [test-backend, test-frontend, security-scan, code-quality, build-docker]
+    if: always()
+
+    steps:
+    - name: 📢 Slack Notification
+      uses: 8398a7/action-slack@v3
+      with:
+        status: ${{ job.status }}
+        channel: '#ci-cd'
+        webhook_url: ${{ secrets.SLACK_WEBHOOK }}
+        fields: repo,message,commit,author,action,eventName,ref,workflow
+
+    - name: 📧 Email Notification
+      if: failure()
+      uses: dawidd6/action-send-mail@v3
+      with:
+        server_address: smtp.gmail.com
+        server_port: 587
+        username: ${{ secrets.EMAIL_USERNAME }}
+        password: ${{ secrets.EMAIL_PASSWORD }}
+        subject: "❌ Build Failed - ${{ github.repository }}"
+        to: ${{ secrets.NOTIFICATION_EMAIL }}
+        from: "GitHub Actions <github@tadaol.com>"
+        body: |
+          Build failed for ${{ github.repository }}
+          
+          Commit: ${{ github.sha }}
+          Branch: ${{ github.ref }}
+          Author: ${{ github.actor }}
+          
+          View details: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}

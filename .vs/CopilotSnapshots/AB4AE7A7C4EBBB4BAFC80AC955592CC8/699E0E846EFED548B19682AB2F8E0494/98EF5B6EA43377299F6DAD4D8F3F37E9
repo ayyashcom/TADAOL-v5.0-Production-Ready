@@ -1,0 +1,232 @@
+﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
+using Tadaol.Domain.Entities;
+using Tadaol.Infrastructure.Persistence;
+
+namespace Tadaol.Infrastructure.Data
+{
+    /// <summary>
+    /// Database initialization and migration service
+    /// Handles database creation, migrations, and initial seeding
+    /// </summary>
+    public class DatabaseInitializer
+    {
+        private readonly Microsoft.Extensions.Logging.ILogger _logger;
+        private readonly TadaolDbContext _context;
+
+        public DatabaseInitializer(Microsoft.Extensions.Logging.ILogger logger, TadaolDbContext context)
+        {
+            _logger = logger;
+            _context = context;
+        }
+
+        /// <summary>
+        /// Initialize the database with all necessary operations
+        /// </summary>
+        public async Task InitializeAsync()
+        {
+            try
+            {
+                _logger.LogInformation("🔄 Starting database initialization...");
+
+                // Step 1: Ensure database exists
+                await EnsureDatabaseExistsAsync();
+
+                // Step 2: Apply pending migrations
+                await ApplyMigrationsAsync();
+
+                // Step 3: Validate schema
+                await ValidateSchemaAsync();
+
+                _logger.LogInformation("✅ Database initialization completed successfully");
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "❌ Database initialization failed");
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// Ensure database exists and is accessible
+        /// </summary>
+        private async Task EnsureDatabaseExistsAsync()
+        {
+            try
+            {
+                _logger.LogInformation("🔍 Checking database existence and connectivity...");
+
+                var canConnect = await _context.Database.CanConnectAsync();
+                if (!canConnect)
+                {
+                    _logger.LogWarning("Database does not exist. Attempting to create...");
+                    await _context.Database.EnsureCreatedAsync();
+                    _logger.LogInformation("✓ Database created successfully");
+                }
+                else
+                {
+                    _logger.LogInformation("✓ Database already exists and is accessible");
+                }
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "❌ Failed to ensure database existence");
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// Apply all pending migrations to the database
+        /// </summary>
+        private async Task ApplyMigrationsAsync()
+        {
+            try
+            {
+                _logger.LogInformation("🔄 Checking for pending migrations...");
+
+                var pendingMigrations = (await _context.Database.GetPendingMigrationsAsync()).ToList();
+                var appliedMigrations = (await _context.Database.GetAppliedMigrationsAsync()).ToList();
+
+                _logger.LogInformation("📊 Migration Status:");
+                _logger.LogInformation("   ✓ Applied migrations: {AppliedCount}", appliedMigrations.Count);
+                _logger.LogInformation("   ⏳ Pending migrations: {PendingCount}", pendingMigrations.Count);
+
+                if (pendingMigrations.Count > 0)
+                {
+                    _logger.LogInformation("📦 Applying {MigrationCount} pending migrations...", pendingMigrations.Count);
+
+                    foreach (var migration in pendingMigrations)
+                    {
+                        _logger.LogInformation("   → Applying: {MigrationName}", migration);
+                    }
+
+                    await _context.Database.MigrateAsync();
+
+                    _logger.LogInformation("✅ All migrations applied successfully");
+                }
+                else
+                {
+                    _logger.LogInformation("✓ Database is up to date (no pending migrations)");
+                }
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "❌ Migration process failed");
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// Validate that the database schema is correct
+        /// </summary>
+        private async Task ValidateSchemaAsync()
+        {
+            try
+            {
+                _logger.LogInformation("🔎 Validating database schema...");
+
+                // Try to query each main entity
+                var tableChecks = new Dictionary<string, Func<Task<bool>>>
+                {
+                    { "Users", async () => await _context.Users.AnyAsync(u => false) },
+                    { "Tenants", async () => await _context.Tenants.AnyAsync(t => false) },
+                    { "Accounts", async () => await _context.Accounts.AnyAsync(a => false) },
+                    { "Orders", async () => await _context.Orders.AnyAsync(o => false) }
+                };
+
+                foreach (var (tableName, check) in tableChecks)
+                {
+                    try
+                    {
+                        await check();
+                        _logger.LogInformation("   ✓ Table '{TableName}' exists and is accessible", tableName);
+                    }
+                    catch (Exception ex)
+                    {
+                        _logger.LogWarning(ex, "   ⚠️ Could not verify table '{TableName}'", tableName);
+                    }
+                }
+
+                _logger.LogInformation("✓ Schema validation completed");
+            }
+            catch (Exception ex)
+            {
+                _logger.LogWarning(ex, "⚠️ Schema validation encountered issues, but initialization will continue");
+            }
+        }
+
+        /// <summary>
+        /// Seed initial data if database is empty
+        /// </summary>
+        public async Task SeedDefaultDataAsync()
+        {
+            try
+            {
+                if (await _context.Users.AnyAsync())
+                {
+                    _logger.LogInformation("ℹ️ Database already contains data. Skipping seed operation.");
+                    return;
+                }
+
+                _logger.LogInformation("📊 Seeding database with default data...");
+
+                // Create default tenant
+                var tenantId = Guid.NewGuid();
+                var tenant = new Tenant("default", "Default Tenant", SubscriptionPlan.Professional)
+                {
+                    Id = tenantId,
+                    IsActive = true,
+                    AdminEmail = "admin@tadaol.local"
+                };
+                _context.Tenants.Add(tenant);
+                await _context.SaveChangesAsync();
+                _logger.LogInformation("✓ Default tenant created");
+
+                // Create default users
+                var adminUser = new User(tenantId, "admin@tadaol.local", "hashed_password_placeholder", UserRole.Admin)
+                {
+                    FirstName = "System",
+                    LastName = "Admin",
+                    EmailVerified = true,
+                    PhoneNumber = "+1234567890"
+                };
+
+                var traderUser = new User(tenantId, "trader@tadaol.local", "hashed_password_placeholder", UserRole.Trader)
+                {
+                    FirstName = "Demo",
+                    LastName = "Trader",
+                    EmailVerified = true,
+                    PhoneNumber = "+0987654321"
+                };
+
+                _context.Users.AddRange(adminUser, traderUser);
+                await _context.SaveChangesAsync();
+                _logger.LogInformation("✓ Default users created");
+
+                // Create default accounts
+                var liveAccount = new Account(adminUser.Id, tenantId, "Live Trading Account", AccountType.Live)
+                {
+                    Currency = "USD",
+                    IsActive = true
+                };
+
+                var demoAccount = new Account(traderUser.Id, tenantId, "Demo Trading Account", AccountType.Demo)
+                {
+                    Currency = "USD",
+                    IsActive = true
+                };
+
+                _context.Accounts.AddRange(liveAccount, demoAccount);
+                await _context.SaveChangesAsync();
+                _logger.LogInformation("✓ Default accounts created");
+
+                _logger.LogInformation("✅ Database seeding completed successfully");
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "❌ Database seeding failed");
+                throw;
+            }
+        }
+    }
+}

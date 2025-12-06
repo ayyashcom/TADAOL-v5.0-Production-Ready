@@ -1,0 +1,63 @@
+version: '3.8'
+
+services:
+  frontend:
+    build:
+      context: ./TadaolFrontend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:80"
+    environment:
+      - NODE_ENV=production
+    depends_on:
+      - api
+    networks:
+      - tadaol-network
+
+  api:
+    image: mcr.microsoft.com/dotnet/aspnet:9.0
+    ports:
+      - "8080:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ASPNETCORE_URLS=http://+:8080
+      - ConnectionStrings__DefaultConnection=Host=db;Database=tadaol_db;Username=postgres;Password=12345;
+      - Redis__ConnectionString=redis:6379
+    volumes:
+      - ./src/Tadaol.API/bin/Release/net9.0/publish:/app
+    depends_on:
+      - db
+      - redis
+    networks:
+      - tadaol-network
+
+  db:
+    image: postgres:15
+    environment:
+      - POSTGRES_DB=tadaol_db
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=12345
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./create_db.sql:/docker-entrypoint-initdb.d/create_db.sql
+    networks:
+      - tadaol-network
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - tadaol-network
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  tadaol-network:
+    driver: bridge

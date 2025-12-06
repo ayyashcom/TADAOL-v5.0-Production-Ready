@@ -1,0 +1,87 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15
+    restart: always
+    environment:
+      POSTGRES_DB: tadaol_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 12345
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    restart: always
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build: 
+      context: ./src/Tadaol.API
+      dockerfile: Dockerfile
+    restart: always
+    ports:
+      - "7001:80"
+      - "7002:443"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - DB_HOST=db
+      - DB_PORT=5432
+      - DB_NAME=tadaol_db
+      - DB_USER=postgres
+      - DB_PASSWORD=12345
+      - REDIS_CONNECTION=redis:6379
+      - JWT_SECRET=ae0942c9347968127dc4a262069ee8f07286ca65044dc3e1c2645b376fff5e92
+      - BINANCE_API_KEY=94xANzzkKv1p1mqeMpnlUvw6pSr53e8fG1114lQ8KXGKrUbBtRj44ysypzxx6e2Z
+      - BINANCE_API_SECRET=TsHsy3tgt3KWSKVqQ8ufV064lpplFWYHR79Zja79mzCShZgYQIAXtEnWYyo0GPhh
+      - TELEGRAM_BOT_TOKEN=7945948802:AAFTPC2BQrgOTlxs8skuxf7VoIxn83PRew4
+      - LOG_LEVEL=Debug
+      - DEBUG_MODE=true
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - ./.env:/app/.env
+      - ./src/Tadaol.API/logs:/app/logs
+    networks:
+      - tadaol-network
+
+  frontend:
+    build: 
+      context: ./TadaolFrontend
+      dockerfile: Dockerfile
+    restart: always
+    ports:
+      - "3000:80"
+    environment:
+      - VITE_API_URL=http://localhost:7001
+      - VITE_WS_URL=ws://localhost:7001
+    depends_on:
+      - api
+    volumes:
+      - ./TadaolFrontend/public:/usr/share/nginx/html/public
+    networks:
+      - tadaol-network
+
+volumes:
+  postgres_data:
+
+networks:
+  tadaol-network:
+    driver: bridge

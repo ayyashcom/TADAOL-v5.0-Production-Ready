@@ -1,0 +1,79 @@
+<Project>
+  <PropertyGroup>
+    <!-- Microsoft Extensions -->
+    <MicrosoftExtensionsLoggingAbstractionsPackageVersion>9.0.0</MicrosoftExtensionsLoggingAbstractionsPackageVersion>
+    <MicrosoftExtensionsConfigurationAbstractionsPackageVersion>9.0.0</MicrosoftExtensionsConfigurationAbstractionsPackageVersion>
+    <MicrosoftExtensionsDependencyInjectionAbstractionsPackageVersion>9.0.0</MicrosoftExtensionsDependencyInjectionAbstractionsPackageVersion>
+    <MicrosoftExtensionsCachingStackExchangeRedisPackageVersion>9.0.0</MicrosoftExtensionsCachingStackExchangeRedisPackageVersion>
+    <MicrosoftExtensionsDiagnosticsHealthChecksPackageVersion>9.0.0</MicrosoftExtensionsDiagnosticsHealthChecksPackageVersion>
+    <MicrosoftExtensionsHttpPollyPackageVersion>9.0.0</MicrosoftExtensionsHttpPollyPackageVersion>
+    
+    <!-- Entity Framework Core -->
+    <MicrosoftEntityFrameworkCorePackageVersion>9.0.1</MicrosoftEntityFrameworkCorePackageVersion>
+    <MicrosoftEntityFrameworkCoreDesignPackageVersion>9.0.0</MicrosoftEntityFrameworkCoreDesignPackageVersion>
+    <MicrosoftEntityFrameworkCoreSqlServerPackageVersion>9.0.0</MicrosoftEntityFrameworkCoreSqlServerPackageVersion>
+    <MicrosoftEntityFrameworkCoreToolsPackageVersion>9.0.0</MicrosoftEntityFrameworkCoreToolsPackageVersion>
+    <MicrosoftEntityFrameworkCoreAnalyzersPackageVersion>9.0.0</MicrosoftEntityFrameworkCoreAnalyzersPackageVersion>
+    <NpgsqlEntityFrameworkCorePostgreSQLPackageVersion>9.0.4</NpgsqlEntityFrameworkCorePostgreSQLPackageVersion>
+    
+    <!-- ASP.NET Core -->
+    <MicrosoftAspNetCoreAuthenticationJwtBearerPackageVersion>9.0.0</MicrosoftAspNetCoreAuthenticationJwtBearerPackageVersion>
+    <MicrosoftAspNetCoreOpenApiPackageVersion>9.0.0</MicrosoftAspNetCoreOpenApiPackageVersion>
+    <MicrosoftAspNetCoreMvcVersioningPackageVersion>5.1.0</MicrosoftAspNetCoreMvcVersioningPackageVersion>
+    <MicrosoftAspNetCoreMvcVersioningApiExplorerPackageVersion>5.1.0</MicrosoftAspNetCoreMvcVersioningApiExplorerPackageVersion>
+    
+    <!-- Code Analysis -->
+    <MicrosoftCodeAnalysisAnalyzersPackageVersion>3.3.4</MicrosoftCodeAnalysisAnalyzersPackageVersion>
+    
+    <!-- Authentication -->
+    <MicrosoftIdentityModelTokensPackageVersion>8.2.1</MicrosoftIdentityModelTokensPackageVersion>
+    <SystemIdentityModelTokensJwtPackageVersion>8.2.1</SystemIdentityModelTokensJwtPackageVersion>
+    
+    <!-- Validation -->
+    <FluentValidationPackageVersion>11.9.0</FluentValidationPackageVersion>
+    <FluentValidationDependencyInjectionExtensionsPackageVersion>11.9.0</FluentValidationDependencyInjectionExtensionsPackageVersion>
+    
+    <!-- MediatR -->
+    <MediatRPackageVersion>12.2.0</MediatRPackageVersion>
+    
+    <!-- Environment -->
+    <DotNetEnvPackageVersion>3.1.1</DotNetEnvPackageVersion>
+    
+    <!-- Serilog -->
+    <SerilogPackageVersion>3.1.1</SerilogPackageVersion>
+    <SerilogAspNetCorePackageVersion>8.0.2</SerilogAspNetCorePackageVersion>
+    <SerilogEnrichersEnvironmentPackageVersion>3.0.1</SerilogEnrichersEnvironmentPackageVersion>
+    <SerilogEnrichersProcessPackageVersion>3.0.0</SerilogEnrichersProcessPackageVersion>
+    <SerilogSinksConsolePackageVersion>6.0.0</SerilogSinksConsolePackageVersion>
+    <SerilogSinksFilePackageVersion>6.0.0</SerilogSinksFilePackageVersion>
+    <SerilogSinksSeqPackageVersion>8.0.0</SerilogSinksSeqPackageVersion>
+    <SerilogSinksTelegramPackageVersion>0.2.0</SerilogSinksTelegramPackageVersion>
+    
+    <!-- Sentry -->
+    <SentryAspNetCorePackageVersion>4.13.0</SentryAspNetCorePackageVersion>
+    <SentrySerilogPackageVersion>4.13.0</SentrySerilogPackageVersion>
+    
+    <!-- Swagger -->
+    <SwashbuckleAspNetCorePackageVersion>7.0.0</SwashbuckleAspNetCorePackageVersion>
+    
+    <!-- Security -->
+    <BCryptNetNextPackageVersion>4.0.3</BCryptNetNextPackageVersion>
+    
+    <!-- Trading -->
+    <BinanceNetPackageVersion>10.1.0</BinanceNetPackageVersion>
+    
+    <!-- Resilience -->
+    <PollyPackageVersion>8.2.0</PollyPackageVersion>
+    
+    <!-- Redis -->
+    <StackExchangeRedisPackageVersion>2.7.33</StackExchangeRedisPackageVersion>
+    
+    <!-- Telegram -->
+    <TelegramBotPackageVersion>22.2.0</TelegramBotPackageVersion>
+    
+    <!-- Machine Learning -->
+    <MicrosoftMLPackageVersion>3.0.1</MicrosoftMLPackageVersion>
+    <MicrosoftMLFastTreePackageVersion>3.0.1</MicrosoftMLFastTreePackageVersion>
+    <MicrosoftExtensionsCachingMemoryPackageVersion>9.0.0</MicrosoftExtensionsCachingMemoryPackageVersion>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,1 @@
+INSERT INTO "Users" (id, tenantid, email, passwordhash, firstname, lastname, role, aiconsent, isactive, createdat, updatedat, emailverified) VALUES (gen_random_uuid(), 'f4388308-95bb-4734-9c9f-32794482056f', 'admin@tadaol.local', 'AQAAAAEAACcQAAAAEKqBhTQMZxJm8jDGYBVzqN7f2VH8Jc3Z9s2X7bQK8Y4A', 'Admin', 'User', 'Admin', true, true, NOW(), NOW(), true);

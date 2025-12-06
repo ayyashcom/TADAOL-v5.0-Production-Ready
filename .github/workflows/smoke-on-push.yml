@@ -1,0 +1,86 @@
+name: "SMOKE TEST – Critical Flow Protection"
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  smoke-test:
+    runs-on: windows-latest
+    timeout-minutes: 10
+
+    env:
+      ASPNETCORE_ENVIRONMENT: Testing
+      ConnectionStrings__DefaultConnection: Server=localhost,1433;Database=tadaol_db;User Id=sa;Password=YourStrong@Password123;TrustServerCertificate=true;Encrypt=false;MultipleActiveResultSets=true;MultiSubnetFailover=false
+      JWT__Secret: YourSuperSecretJWTKeyThatIsAtLeast32CharactersLongForProductionUse1234567890
+      JWT__Issuer: TADAOL-v5.0
+      JWT__Audience: TADAOL-v5.0-Users
+      JWT__ExpirationMinutes: 60
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restore dependencies
+        run: dotnet restore
+
+      - name: Build project
+        run: dotnet build --configuration Release --no-restore
+
+      - name: Create database and run migrations
+        run: |
+          # Create database if it doesn't exist
+          sqlcmd -S localhost -E "IF NOT EXISTS (SELECT name FROM sys.databases WHERE name = 'tadaol_db') CREATE DATABASE tadaol_db"
+          
+          # Wait a moment for database to be ready
+          timeout /t 5 /nobreak >nul
+          
+          # Apply migrations
+          dotnet ef database update --project src/Tadaol.Infrastructure --startup-project src/Tadaol.API --no-build
+
+      - name: Start API with database
+        run: |
+          # Kill any existing processes on port 7002
+          netstat -ano | findstr :7002 | findstr LISTENING
+          for /f "tokens=1" %%a in ('netstat -ano | findstr :7002 | findstr LISTENING') do taskkill /F /PID %%a /T 2>nul
+          
+          # Start API
+          Start-Process -FilePath "dotnet" -ArgumentList "run --project src/Tadaol.API/Tadaol.API.csproj --no-build --urls http://localhost:7002" -RedirectStandardOutput "api.log" -RedirectStandardError "error.log" -PassThru
+
+      - name: Wait for server to be ready (max 30s)
+        run: |
+          $timeout = 30
+          $elapsed = 0
+          do {
+            try {
+              $response = Invoke-WebRequest -Uri "http://localhost:7002/swagger" -UseBasicParsing -Method Head
+              if ($response.StatusCode -eq 200) {
+                Write-Host "Server is up and running!"
+                Write-Host "Swagger available at: http://localhost:7002/swagger"
+                exit 0
+              }
+            } catch { }
+            Start-Sleep -Seconds 2
+            $elapsed++
+          } while ($elapsed -lt $timeout)
+          Write-Error "Server failed to start within $timeout seconds"
+          exit 1
+
+      - name: Run Smoke Test Suite
+        run: powershell -ExecutionPolicy Bypass -File ./tests/smoke/smoke-test.ps1
+
+      - name: Upload logs on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: server-logs
+          path: |
+            api.log
+            error.log

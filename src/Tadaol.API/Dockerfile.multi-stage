@@ -1,0 +1,72 @@
+# Multi-stage Dockerfile for TADAOL API
+# Supports both development and production builds
+
+# Base image for building
+FROM mcr.microsoft.com/dotnet/aspnet:9.0-alpine AS base
+WORKDIR /app
+EXPOSE 8080
+EXPOSE 8081
+
+# Build stage
+FROM mcr.microsoft.com/dotnet/sdk:9.0-alpine AS build
+WORKDIR /src
+
+# Install build dependencies
+RUN apk add --no-cache git curl
+
+# Copy csproj and restore as distinct layers
+COPY ["src/Tadaol.API/Tadaol.API.csproj", "src/Tadaol.API/"]
+COPY ["src/Tadaol.Application/Tadaol.Application.csproj", "src/Tadaol.Application/"]
+COPY ["src/Tadaol.Domain/Tadaol.Domain.csproj", "src/Tadaol.Domain/"]
+COPY ["src/Tadaol.Infrastructure/Tadaol.Infrastructure.csproj", "src/Tadaol.Infrastructure/"]
+COPY ["src/SharedKernel/SharedKernel.csproj", "src/SharedKernel/"]
+
+# Restore NuGet packages
+RUN dotnet restore "src/Tadaol.API/Tadaol.API.csproj" \
+    --source https://api.nuget.org/v3/index.json \
+    --source https://pkgs.dev.azure.com/tadaol/_packaging/TADAOL/nuget/v3/index.json \
+    --configuration Release
+
+# Copy everything else and build
+COPY . .
+RUN dotnet publish "src/Tadaol.API/Tadaol.API.csproj" \
+    --configuration Release \
+    --output /app/publish \
+    --no-restore \
+    --self-contained false \
+    --verbosity minimal
+
+# Production stage
+FROM base AS final
+
+# Install runtime dependencies
+RUN apk add --no-cache \
+    curl \
+    jq \
+    tzdata \
+    && rm -rf /var/cache/apk/*
+
+# Set timezone
+ENV TZ=UTC
+
+# Create non-root user
+RUN addgroup -g 1001 -S appgroup && \
+    adduser -S appuser -u 1001 -G appgroup
+
+# Copy published app
+COPY --from=build /app/publish .
+
+# Set permissions
+RUN chown -R appuser:appgroup /app
+USER appuser
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
+    CMD curl -f http://localhost:8080/api/health || exit 1
+
+# Set environment variables
+ENV ASPNETCORE_URLS=http://+:8080
+ENV ASPNETCORE_ENVIRONMENT=Production
+
+# Start the application
+ENTRYPOINT ["dotnet", "Tadaol.API.dll"]

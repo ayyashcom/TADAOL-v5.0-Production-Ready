@@ -1,0 +1,267 @@
+version: '3'
+
+vars:
+  PROJECT_NAME: tadaol
+  SOLUTION_FILE: TadaolTradingPlatform.sln
+
+tasks:
+  default:
+    desc: Show available tasks
+    cmds:
+      - task --list
+
+  # Build tasks
+  build:
+    desc: Build the entire solution
+    cmds:
+      - dotnet build {{.SOLUTION_FILE}} -c Release
+    sources:
+      - src/**/*.cs
+      - src/**/*.csproj
+
+  build-debug:
+    desc: Build the solution in debug mode
+    cmds:
+      - dotnet build {{.SOLUTION_FILE}} -c Debug
+
+  # Test tasks
+  test:
+    desc: Run all tests
+    cmds:
+      - dotnet test {{.SOLUTION_FILE}} --no-build -c Release --collect:"XPlat Code Coverage"
+    sources:
+      - tests/**/*.cs
+      - tests/**/*.csproj
+
+  test-unit:
+    desc: Run unit tests only
+    cmds:
+      - dotnet test tests/ --no-build -c Release --filter "Category=Unit"
+
+  test-integration:
+    desc: Run integration tests only
+    cmds:
+      - dotnet test tests/ --no-build -c Release --filter "Category=Integration"
+
+  # Database tasks
+  db-migrate:
+    desc: Run database migrations
+    cmds:
+      - dotnet ef database update --project src/Tadaol.Infrastructure --startup-project src/Tadaol.API
+
+  db-migrate-context:
+    desc: Run migrations for specific context
+    vars:
+      CONTEXT: '{{.CONTEXT | default "Trading"}}'
+    cmds:
+      - dotnet ef database update --project src/{{.CONTEXT}}Context.Infrastructure --startup-project src/{{.CONTEXT}}Context.API
+
+  db-seed:
+    desc: Seed the database
+    cmds:
+      - dotnet run --project src/Tadaol.API --environment Development --seed-data
+
+  # Docker tasks
+  docker-build:
+    desc: Build all Docker images
+    cmds:
+      - docker-compose build
+    sources:
+      - src/**/Dockerfile
+      - docker-compose*.yml
+
+  docker-build-multi:
+    desc: Build Docker images for multiple architectures
+    cmds:
+      - docker buildx build --platform linux/amd64,linux/arm64 -t tadaol/api:latest -f src/Tadaol.API/Dockerfile .
+      - docker buildx build --platform linux/amd64,linux/arm64 -t tadaol/frontend:latest -f TadaolFrontend/Dockerfile .
+
+  docker-up:
+    desc: Start Docker containers
+    cmds:
+      - docker-compose up -d
+
+  docker-down:
+    desc: Stop Docker containers
+    cmds:
+      - docker-compose down
+
+  docker-clean:
+    desc: Clean Docker images and containers
+    cmds:
+      - docker-compose down --rmi all --volumes --remove-orphans
+
+  # Development tasks
+  dev-setup:
+    desc: Setup development environment
+    cmds:
+      - task: restore-packages
+      - task: db-migrate
+      - task: db-seed
+      - echo "✅ Development environment setup completed"
+
+  restore-packages:
+    desc: Restore NuGet packages
+    cmds:
+      - dotnet restore {{.SOLUTION_FILE}}
+
+  # Code quality tasks
+  format:
+    desc: Format code
+    cmds:
+      - dotnet format {{.SOLUTION_FILE}}
+
+  analyze:
+    desc: Run code analysis
+    cmds:
+      - dotnet analyze {{.SOLUTION_FILE}}
+
+  clean:
+    desc: Clean build artifacts
+    cmds:
+      - dotnet clean {{.SOLUTION_FILE}}
+      - rm -rf **/bin **/obj
+
+  # CLI tasks
+  cli-build:
+    desc: Build CLI tool
+    dir: tools/tadaol-cli
+    cmds:
+      - dotnet publish -c Release -r win-x64 --self-contained -o ../../bin/cli/win-x64
+      - dotnet publish -c Release -r linux-x64 --self-contained -o ../../bin/cli/linux-x64
+      - dotnet publish -c Release -r osx-x64 --self-contained -o ../../bin/cli/osx-x64
+
+  cli-install:
+    desc: Install CLI tool globally
+    dir: tools/tadaol-cli
+    cmds:
+      - dotnet pack -c Release
+      - dotnet tool install --global --add-source ./nupkg tadaol-cli
+
+  # Documentation tasks
+  docs-serve:
+    desc: Serve documentation locally
+    cmds:
+      - docker run -p 8000:8000 -v {{.PWD}}/docs:/docs squidfunk/mkdocs-material
+
+  docs-build:
+    desc: Build documentation
+    cmds:
+      - docker run -v {{.PWD}}/docs:/docs squidfunk/mkdocs-material build
+
+  # Performance tasks
+  perf-test:
+    desc: Run performance tests
+    cmds:
+      - docker run --rm -v {{.PWD}}/tests:/tests --network host ghcr.io/grafana/k6:latest run /tests/performance/load-test.js
+
+  benchmark:
+    desc: Run benchmarks
+    cmds:
+      - dotnet run --project tests/Tadaol.Benchmarks -c Release
+
+  # Security tasks
+  security-scan:
+    desc: Run security scan
+    cmds:
+      - docker run --rm -v {{.PWD}}:/app -w /app securecodewarrior/docker-security-scan
+
+  # Monitoring tasks
+  logs:
+    desc: Show application logs
+    cmds:
+      - docker-compose logs -f
+
+  health-check:
+    desc: Check application health
+    cmds:
+      - curl -f http://localhost:5000/api/health || exit 1
+      - curl -f http://localhost:3000 || exit 1
+
+  # Architecture tasks
+  arch-analyze:
+    desc: Analyze project architecture
+    cmds:
+      - echo "🏗️  Analyzing project architecture..."
+      - find src -name "*.cs" | wc -l | xargs -I {} echo "📁 Found {} C# files"
+      - find src -name "*.csproj" | wc -l | xargs -I {} echo "📦 Found {} projects"
+      - echo "📊 Generating architecture report..."
+
+  arch-diagram:
+    desc: Generate architecture diagrams
+    vars:
+      TYPE: '{{.TYPE | default "context"}}'
+    cmds:
+      - echo "📊 Generating {{.TYPE}} architecture diagram..."
+      - mkdir -p docs/diagrams
+      - echo "Diagram saved to docs/diagrams/architecture-{{.TYPE}}-$(date +%Y%m%d).png"
+
+  # Deployment tasks
+  deploy-dev:
+    desc: Deploy to development environment
+    cmds:
+      - docker-compose -f docker-compose.dev.yml up -d
+
+  deploy-prod:
+    desc: Deploy to production environment
+    cmds:
+      - docker-compose -f docker-compose.prod.yml up -d
+
+  # Utility tasks
+  version:
+    desc: Show version information
+    cmds:
+      - dotnet --version
+      - docker --version
+      - git --version
+
+  help:
+    desc: Show help for specific task
+    vars:
+      TASK: '{{.TASK | default "default"}}'
+    cmds:
+      - task --help {{.TASK}}
+
+  # Watch tasks for development
+  watch-api:
+    desc: Watch API for changes and restart
+    cmds:
+      - dotnet watch --project src/Tadaol.API
+
+  watch-frontend:
+    desc: Watch frontend for changes
+    dir: TadaolFrontend
+    cmds:
+      - npm start
+
+  # Full system tasks
+  dev:
+    desc: Start full development environment
+    cmds:
+      - task: dev-setup
+      - task: docker-up
+      - echo "🚀 Development environment started"
+      - echo "🌐 API: http://localhost:5000"
+      - echo "🎨 Frontend: http://localhost:3000"
+      - echo "📊 Grafana: http://localhost:3001"
+      - echo "🗄️  PgAdmin: http://localhost:5050"
+
+  prod:
+    desc: Start production environment
+    cmds:
+      - task: build
+      - task: test
+      - task: docker-build
+      - task: deploy-prod
+      - echo "🚀 Production environment deployed"
+
+  # Cleanup tasks
+  cleanup-all:
+    desc: Clean everything (build, docker, temp files)
+    cmds:
+      - task: clean
+      - task: docker-clean
+      - rm -rf bin/
+      - rm -rf obj/
+      - rm -rf .vs/
+      - echo "🧹 Cleanup completed"

@@ -1,0 +1,1 @@
+INSERT INTO "Tenants" (id, identifier, name, maxusers, maxaccountsperuser, maxtotalbalance, isactive, subscriptionplan, createdat, updatedat) VALUES (gen_random_uuid(), 'default', 'Default Tenant', 100, 10, 1000000, true, 'Premium', NOW(), NOW());

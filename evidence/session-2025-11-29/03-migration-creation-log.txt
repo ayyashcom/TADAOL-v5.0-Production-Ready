@@ -1,0 +1,5 @@
+2025-11-29 05:27:29 UTC - Migration Creation Log
+Migration: 20251129021750_InitialCreate
+Provider: SQL Server
+Command: dotnet ef migrations add InitialCreate
+Status: SUCCESS

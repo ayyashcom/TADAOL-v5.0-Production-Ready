@@ -1,0 +1,97 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15
+    container_name: tadaol-postgres
+    environment:
+      POSTGRES_DB: tadaol_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 12345
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./create_db.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - tadaol-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d tadaol_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Redis Cache
+  redis:
+    image: redis:7-alpine
+    container_name: tadaol-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - tadaol-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Backend API (for development without Docker build)
+  backend-dev:
+    build:
+      context: .
+      dockerfile: src/Tadaol.API/Dockerfile
+    container_name: tadaol-backend-dev
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:7001
+      - ConnectionStrings__DefaultConnection=Host=postgres;Database=tadaol_db;Username=postgres;Password=12345;
+      - Redis__ConnectionString=tadaol-redis:6379
+    ports:
+      - "7001:7001"
+    volumes:
+      - ./src:/app/src
+      - ./logs:/app/logs
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - tadaol-network
+    command: ["dotnet", "run", "--project", "src/Tadaol.API/Tadaol.API.csproj", "--configuration", "Release"]
+
+  # Frontend (for development without Docker build)
+  frontend-dev:
+    build:
+      context: ./TadaolFrontend
+      dockerfile: Dockerfile
+    container_name: tadaol-frontend-dev
+    environment:
+      - REACT_APP_API_URL=http://localhost:7001
+      - REACT_APP_WS_URL=ws://localhost:7001/tradingHub
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./TadaolFrontend/src:/app/src
+      - ./TadaolFrontend/public:/app/public
+    depends_on:
+      - backend-dev
+    networks:
+      - tadaol-network
+    command: ["npm", "start"]
+
+volumes:
+  postgres_data:
+    driver: local
+  redis_data:
+    driver: local
+
+networks:
+  tadaol-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16

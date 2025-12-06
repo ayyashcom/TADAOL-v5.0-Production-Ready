@@ -1,0 +1,89 @@
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15
+    container_name: tadaol-postgres-dev
+    environment:
+      POSTGRES_DB: tadaol_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 12345
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data_dev:/var/lib/postgresql/data
+      - ./create_db.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - tadaol-dev-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d tadaol_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Redis Cache
+  redis:
+    image: redis:7-alpine
+    container_name: tadaol-redis-dev
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data_dev:/data
+    networks:
+      - tadaol-dev-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # TADAOL API Service
+  api:
+    build:
+      context: .
+      dockerfile: src/Tadaol.API/Dockerfile.dev
+    container_name: tadaol-api-dev
+    ports:
+      - "5000:7001"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:7001
+      - ConnectionStrings__DefaultConnection=Host=postgres;Port=5432;Database=tadaol_db;Username=postgres;Password=12345
+      - Redis__ConnectionString=redis:6379
+    volumes:
+      - .:/workspace
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - tadaol-dev-network
+    command: ["dotnet", "run", "--project", "src/Tadaol.API/Tadaol.API.csproj", "--configuration", "Debug"]
+
+  # PgAdmin (Database Management UI - Optional)
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: tadaol-pgadmin-dev
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@tadaol.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "5050:80"
+    depends_on:
+      - postgres
+    networks:
+      - tadaol-dev-network
+
+volumes:
+  postgres_data_dev:
+    driver: local
+  redis_data_dev:
+    driver: local
+
+networks:
+  tadaol-dev-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.21.0.0/16

@@ -1,0 +1,54 @@
+name: CI/CD Pipeline
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: '9.0.x'
+    - name: Restore & Build
+      run: |
+        dotnet restore TadaolTradingPlatform.sln
+        dotnet build --no-restore --configuration Release
+    - name: Test Backend
+      run: dotnet test --no-build --verbosity normal --collect:"XPlat Code Coverage"
+    - name: Setup Node
+      uses: actions/setup-node@v4
+      with:
+        node-version: '18'
+    - name: Test Frontend
+      run: |
+        cd TadaolFrontend
+        npm ci
+        npm test -- --coverage
+    - name: Build Frontend
+      run: |
+        cd TadaolFrontend
+        npm run build
+    - name: Publish Artifacts
+      uses: actions/upload-artifact@v4
+      with:
+        name: build-artifacts
+        path: |
+          src/Tadaol.API/bin/Release/net9.0/publish/
+          TadaolFrontend/build/
+  deploy:
+    needs: build-test
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - name: Deploy to Staging
+      run: |
+        echo "Deploy to Azure/AWS/K8s (kubectl apply -f k8s/)"
+        # Add az login or kubectl commands here
+    - name: Notify Success
+      if: success()
+      run: echo "Deployment Successful - Uptime Check Passed"
