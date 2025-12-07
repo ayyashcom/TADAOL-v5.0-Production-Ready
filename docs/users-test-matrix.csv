@@ -1,0 +1,11 @@
+المستخدم,الوضع,الاستراتيجية,الحد الأقصى للمخاطرة,Telegram ChatId,نوع المستخدم,الصفقات اليومية,الأقصى للمراكز,إشعارات
+demo1@tadaol.com,Demo,Scalping 1m,1%,123456789,تجريبي,20,10,Telegram+Email
+demo2@tadaol.com,Demo,Swing 4h,3%,987654321,تجريبي,15,8,Telegram+Email
+demo3@tadaol.com,Demo,Scalping 5m,2%,111222333,تجريبي,25,12,Telegram
+demo4@tadaol.com,Demo,Day Trading,1.5%,444555666,تجريبي,18,9,Telegram+Email
+demo5@tadaol.com,Demo,Position Trading,2.5%,777888999,تجريبي,30,15,Telegram
+test1@tadaol.com,Testnet,Scalping 1m,2%,111222333,اختبار,12,6,Telegram+Email
+test2@tadaol.com,Testnet,Scalping 5m,2.5%,555666777,اختبار,20,10,Telegram
+test3@tadaol.com,Testnet,Swing 4h,1.8%,888999000,اختبار,15,8,Telegram+Email
+live1@tadaol.com,Live,Scalping 1m,0.8%,555666777,حقيقي,5,3,Telegram+Email+SMS
+live2@tadaol.com,Live,Scalping 5m,1.2%,999888777,حقيقي,8,4,Telegram+Email
